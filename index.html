@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <title>DEMO — كمبيوترات ولابتوبات وإكسسوارات</title>
 <meta name="description" content="DEMO — بيع وشراء واستبدال وصيانة الكمبيوترات واللابتوبات والإكسسوارات.">
-<style>
 :root{--blue:#0b5fd4;--blue2:#3d8bff;--ink:#0d1a30;--muted:#5c6b88;--line:#e3e9f4;--tint:#f3f7ff;--bg:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -118,10 +116,8 @@ html[lang="en"] .ar-only{display:none!important}
  .promo h2{font-size:22px}
  footer .cols{grid-template-columns:1fr}
 }
-</style>
-</head>
-<body>
 
+<style>
 <div class="top"><div class="w">
   <span class="hide-s">&#128205; <span class="ar-only">٧ ميدان سفنكس - كمبيوتر مول - الدور الأول F3</span><span class="en-only">7 Sphinx Square - Computer Mall - 1st Floor, F3</span></span>
   <span class="sp"></span>
@@ -146,7 +142,7 @@ html[lang="en"] .ar-only{display:none!important}
     <span><b class="ar-only">الاستلام من الفرع</b><b class="en-only">Pick up from the store</b>
     <span class="ar-only">استلم طلبك من المحل على طول</span><span class="en-only">Collect your order in person</span></span>
   </a>
-  <a class="svc" href="repair.html">
+  <a class="svc" href="https://demo-computer-store-eg.github.io/repair.html">
     <span class="ic">&#128295;</span>
     <span><b class="ar-only">الصيانة</b><b class="en-only">Repair</b>
     <span class="ar-only">صيانة لابتوبات وأجهزة كمبيوتر</span><span class="en-only">Laptop and PC repair</span></span>
@@ -170,7 +166,7 @@ html[lang="en"] .ar-only{display:none!important}
 <main class="sec" id="products"><div class="w">
   <div class="sec-head"><h2 id="h2">منتجات مختارة</h2><p id="sub"></p></div>
   <div class="grid" id="grid"></div>
-  <div class="more-wrap"><a href="products.html"><span class="ar-only">شوف كل المنتجات</span><span class="en-only">See all products</span></a></div>
+  <div class="more-wrap"><a href="https://demo-computer-store-eg.github.io/products.html"><span class="ar-only">شوف كل المنتجات</span><span class="en-only">See all products</span></a></div>
 </div></main>
 
 <footer id="store"><div class="w">
@@ -189,15 +185,17 @@ html[lang="en"] .ar-only{display:none!important}
       <h4 class="ar-only">تواصل</h4><h4 class="en-only">Contact</h4>
       <ul>
         <li><a href="https://wa.me/201100605106" target="_blank" rel="noopener">WhatsApp 01100605106</a></li>
-        <li><a href="products.html"><span class="ar-only">كل المنتجات</span><span class="en-only">All products</span></a></li>
-        <li><a href="repair.html"><span class="ar-only">الصيانة</span><span class="en-only">Repair</span></a></li>
+        <li><a href="https://demo-computer-store-eg.github.io/products.html"><span class="ar-only">كل المنتجات</span><span class="en-only">All products</span></a></li>
+        <li><a href="https://demo-computer-store-eg.github.io/repair.html"><span class="ar-only">الصيانة</span><span class="en-only">Repair</span></a></li>
       </ul>
     </div>
   </div>
   <div class="copy">&copy; DEMO</div>
 </div></footer>
+</style>
+</head>
+<body>
 
-<script>
 (function(){
 var h=document.documentElement;
 var NAV=[
@@ -205,19 +203,22 @@ var NAV=[
  {k:"laptops",ic:"\uD83D\uDCBB",ar:"لابتوبات",en:"Laptops"},
  {k:"accessories",ic:"\uD83C\uDFA7",ar:"إكسسوارات",en:"Accessories"},
  {k:"cameras",ic:"\uD83D\uDCF7",ar:"كاميرات",en:"Cameras"},
- {k:"network",ic:"\uD83D\uDCE1",ar:"شبكات وتجميعات",en:"Network & builds"}
+ {k:"networking",ic:"\uD83D\uDCE1",ar:"شبكات وتجميعات",en:"Network & builds"}
 ];
-var CURATED=["l1","l2","l3"];
-var PICK_SUBS=["keyboards","mice","audio","cables","hubs","network","storage","power","cooling","pads","gaming"];
+var WANT=[["laptops",3],["accessories",4],["cameras",4],["networking",3]];
 var C=null,IM={},state={nav:"all",q:""};
 function load(src){return new Promise(function(r){var s=document.createElement("script");s.src=src;s.async=false;s.onload=s.onerror=function(){r()};document.head.appendChild(s)})}
 function boot(){
-  var files=["catalog.js","images-1.js","images-2.js","images-3.js","images-4.js","images-5.js","images-6.js"];
+  var files=[];for(var i=1;i<=30;i++)files.push("images-"+i+".js");
   var base="https://demo-computer-store-eg.github.io/";
   (async function(){
-    for(var i=0;i<files.length;i++){await load(base+files[i]);}
+    await load(base+"catalog.js");
     C=window.DEMO_CATALOG||{products:[],categories:{}};IM=window.DEMO_IMG||{};
     render();
+    for(var i=0;i<files.length;i+=6){
+      await Promise.all(files.slice(i,i+6).map(function(f){return load(base+f)}));
+      IM=window.DEMO_IMG||{};render();
+    }
   })();
 }
 function t(a,b){return h.lang==="ar"?a:b}
@@ -227,10 +228,15 @@ function msg(n){return t("السلام عليكم، عايز أطلب: ","Hello,
 function wa(n){return "https://wa.me/201100605106?text="+encodeURIComponent(msg(n))}
 function subsOf(p){return p.sub||""}
 function curated(){
-  var out=[],ids=CURATED.slice();
-  PICK_SUBS.forEach(function(s){var p=C.products.filter(function(x){return x.cat==="accessories"&&x.sub===s})[0];if(p)ids.push(p.id)});
-  var byId={};C.products.forEach(function(p){byId[p.id]=p});
-  ids.forEach(function(i){if(byId[i])out.push(byId[i])});
+  var out=[];
+  WANT.forEach(function(w){
+    var list=C.products.filter(function(p){return p.cat===w[0]});
+    if(w[0]==="accessories"){
+      var seen={},picked=[];
+      list.forEach(function(p){if(picked.length<w[1]&&p.sub&&!seen[p.sub]){seen[p.sub]=1;picked.push(p)}});
+      out=out.concat(picked);
+    }else out=out.concat(list.slice(0,w[1]));
+  });
   return out;
 }
 function list(){
@@ -240,7 +246,7 @@ function list(){
   if(state.nav==="laptops")return L.filter(function(p){return p.cat==="laptops"});
   if(state.nav==="accessories")return L.filter(function(p){return p.cat==="accessories"});
   if(state.nav==="cameras")return L.filter(function(p){return p.cat==="cameras"});
-  if(state.nav==="network")return L.filter(function(p){return p.cat==="network"||["network","hubs","cables"].indexOf(p.sub)>-1});
+  if(state.nav==="networking")return L.filter(function(p){return p.cat==="networking"});
   return L;
 }
 function head(){
@@ -290,6 +296,7 @@ document.getElementById("lang").addEventListener("click",function(){
 try{var v=localStorage.getItem("demo-lang");if(v==="en"||v==="ar"){h.lang=v;h.dir=v==="ar"?"rtl":"ltr";document.getElementById("langLabel").textContent=v==="ar"?"English":"العربية";document.getElementById("q").placeholder=v==="ar"?"ابحث عن منتج":"Search products"}}catch(e){}
 boot();
 })();
-</script>
+
+<script><meta name="robots" content="noindex"></script>
 </body>
 </html>
