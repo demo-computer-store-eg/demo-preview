@@ -89,7 +89,7 @@ html[lang=ar] .en{display:none}html[lang=en] .ar{display:none}.lang{background:n
 <div class="sec" style="padding-top:36px"><div class="w"><input id="q" placeholder="ابحث / Search" type="search"><div class="bar" id="bar"></div><div class="bar" id="sbar" style="margin-top:0"></div><div class="tools"><select id="sort" aria-label="sort"></select><span class="prng"><input id="pmin" type="number" min="0" inputmode="numeric"><span class="dash">—</span><input id="pmax" type="number" min="0" inputmode="numeric"></span><button class="clr" id="pclr" type="button"></button></div><div class="cnt" id="cnt"></div><div class="pg" id="pg"></div><button class="more" id="more"><span class="ar">عرض المزيد</span><span class="en">Show more</span></button></div></div>
 <style>.pc .im{position:relative}.cb{position:absolute;top:10px;inset-inline-start:10px;background:#060b16;color:#3d8bff;font-weight:700;font-size:12px;border-radius:999px;padding:4px 12px}.sp{list-style:none;padding:0;margin:0;font-size:13px;line-height:1.7;color:#5a6685}.sp li:before{content:"\2713  ";color:#3d8bff;font-weight:800}.pc .pr{font-size:18px}.pc.feat{border:2px solid #3d8bff}.tg{align-self:flex-start;background:#dbe9ff;color:#060b16;font-weight:700;border-radius:999px;padding:3px 10px;font-size:12px}.pc h3 span{display:block}@media(max-width:900px){.pg{grid-template-columns:repeat(2,1fr)}}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.tools select,.tools input,.tools .clr{background:#fff;border:2px solid #d9e0f2;color:#060b16;border-radius:999px;padding:8px 14px;font:600 14px inherit;font-family:inherit}.tools select{cursor:pointer}.tools input{width:104px}.tools .prng{display:flex;align-items:center;gap:8px;color:#5a6685}.tools .clr{cursor:pointer}.tools .clr:hover{border-color:#3d8bff;color:#3d8bff}@media(max-width:420px){.pg{gap:12px}.pc .tt{padding:10px}.tools input{width:86px}}</style>
 <div class="cta"><div class="w"><h2><span class="ar">مش لاقي اللي بتدور عليه؟</span><span class="en">Can't find what you need?</span></h2><br><a href="https://wa.me/201100605106" target="_blank" rel="noopener" class="btn" style="background:#060b16;color:#fff"><span class="ar">كلمنا على واتساب</span><span class="en">Chat with us on WhatsApp</span></a></div></div>
-<div style="background:#060b16"><div class="addr"><b><span class="ar">العنوان</span><span class="en">Address</span></b><br><span class="ar">٧ ميدان سفنكس - كمبيوتر مول - الدور الأول F3</span><span class="en">7 Sphinx Square - Computer Mall - 1st Floor, F3</span><br><b><span class="ar">واتساب</span><span class="en">WhatsApp</span></b> <a href="https://wa.me/201100605106" target="_blank" rel="noopener">01100605106</a></div></div><footer style="background:#060b16">&copy; DEMO</footer><div class="lb" id="lb"><button class="x" id="lbx" aria-label="close">&#10005;</button><button class="nv pv" id="lbp" aria-label="previous">&#8249;</button><img id="lbi" alt=""><button class="nv nx" id="lbn" aria-label="next">&#8250;</button><div class="cn" id="lbc"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>window.DEMO_IMG=window.DEMO_IMG||{};</script><script src="https://demo-computer-store-eg.github.io/catalog.js?v=20261130a"></script><script>
+<div class="footwrap"><div class="addr"><b><span class="ar">العنوان</span><span class="en">Address</span></b><br><span class="ar">٧ ميدان سفنكس - كمبيوتر مول - الدور الأول F3</span><span class="en">7 Sphinx Square - Computer Mall - 1st Floor, F3</span><br><b><span class="ar">واتساب</span><span class="en">WhatsApp</span></b> <a href="https://wa.me/201100605106" target="_blank" rel="noopener">01100605106</a></div></div><footer>&copy; DEMO</footer><div class="lb" id="lb"><button class="x" id="lbx" aria-label="close">&#10005;</button><button class="nv pv" id="lbp" aria-label="previous">&#8249;</button><img id="lbi" alt=""><button class="nv nx" id="lbn" aria-label="next">&#8250;</button><div class="cn" id="lbc"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>window.DEMO_IMG=window.DEMO_IMG||{};</script><script src="https://demo-computer-store-eg.github.io/catalog.js?v=20261130a"></script><script>
 (function(){
 var C=window.DEMO_CATALOG,IM=window.DEMO_IMG||{},h=document.documentElement,k="demo-lang",cat="all",sub="all",q="",lim=24;
 var _q0=(new URLSearchParams(location.search).get("q")||"").trim();if(_q0)q=_q0.toLowerCase();var sortMode="",pmin=null,pmax=null;
@@ -220,7 +220,78 @@ PACKS.forEach(function(f){var e=document.createElement("script");e.src="https://
 set(h.lang==="en"?"en":"ar");
 if(_q0){var _qi=document.getElementById("q");if(_qi)_qi.value=_q0;}
 })();
-</script><script>(function(){var m=document.getElementById("menu"),l=document.querySelector(".links");if(!m||!l)return;m.addEventListener("click",function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o?"true":"false")});l.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a")){l.classList.remove("open");m.setAttribute("aria-expanded","false")}})})();</script><script>(function(){var B="20261202d";function go(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===B)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;u.searchParams.set("v",j.build);location.replace(u.toString())}).catch(function(){})}if(document.readyState==="complete")go();else window.addEventListener("load",go)})();</script><div class="ovl" id="ord"><div class="oc" role="dialog" aria-modal="true" aria-labelledby="ordt"><button class="oclose" id="ordx" type="button" aria-label="close">&#10005;</button><div id="ordbody"></div></div></div><script>
+</script><script>(function(){var m=document.getElementById("menu"),l=document.querySelector(".links");if(!m||!l)return;m.addEventListener("click",function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o?"true":"false")});l.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a")){l.classList.remove("open");m.setAttribute("aria-expanded","false")}})})();</script><script>(function(){var B="20261202d";function go(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.build||j.build===B)return;var u=new URL(location.href);if(u.searchParams.get("v")===j.build)return;u.searchParams.set("v",j.build);location.replace(u.toString())}).catch(function(){})}if(document.readyState==="complete")go();else window.addEventListener("load",go)})();</script><style>
+:root{--blue:#0b5fd4;--blue2:#3d8bff;--ink:#0d1a30;--muted:#5c6b88;--line:#e3e9f4;--tint:#f3f7ff}
+body{background:#fff;color:var(--ink)}
+.w{max-width:1240px;padding:0 20px}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:12px 0;gap:16px}
+nav>a:first-child{display:grid!important;place-items:center;background:#05070d;border-radius:14px;width:56px;height:56px;overflow:hidden;box-shadow:0 2px 10px #0b1f4a1f}
+nav>a:first-child img{width:56px!important;height:56px!important;border-radius:14px!important;object-fit:contain}
+.links{color:#22314e;font-size:14.5px;gap:22px}
+.links a:hover{color:var(--blue)}
+.btn{background:var(--blue);color:#fff;padding:11px 20px;font-size:14px}
+.btn:hover{background:#0a52b8}
+.lang{border:1.5px solid var(--line);background:#f5f8fd;color:#22314e;padding:9px 16px;font-size:13.5px}
+.lang:hover{color:var(--blue);border-color:#cfe0ff}
+.top{padding:26px 0 8px}
+.top h1{font-size:30px;color:var(--ink);line-height:1.35}
+.top p{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.7}
+.sec{background:#fff;color:var(--ink);padding:18px 0 40px}
+#q{background:#f2f5fa;border:1px solid var(--line);color:var(--ink);max-width:620px}
+.chip{background:#fff;border:1.5px solid var(--line);color:#22314e}
+.chip:hover{border-color:#cfe0ff;color:var(--blue)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tools select,.tools input,.tools .clr{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.tools .clr:hover{border-color:var(--blue);color:var(--blue)}
+.tools input[type=number]::-webkit-outer-spin-button,.tools input[type=number]::-webkit-inner-spin-button,.ofld input[type=number]::-webkit-outer-spin-button,.ofld input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tools input[type=number],.ofld input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.cnt{color:var(--muted)}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none;transition:.16s}
+.pc:hover{border-color:#c9dcff;box-shadow:0 10px 26px #0b1f4a14;transform:translateY(-2px)}
+.pc.feat{border:1px solid var(--line)}
+.pc .im{background:#fff;color:#c8d5ec}
+.cb{background:#eaf2ff;color:var(--blue)}
+.pc h3{color:#1a2740}
+.pc .pr{color:var(--blue)}
+.tg{background:#eaf2ff;color:var(--blue)}
+.sh{background:#fff;border:1px solid var(--line);color:#5c6b88;box-shadow:none}
+.sh:hover{background:#f3f7ff;color:var(--blue);border-color:#c9dcff}
+.teaser{color:#5c6b88}
+.ob{background:var(--blue);color:#fff}
+.ob:hover{background:#0a52b8}
+.wa2{border:1.5px solid #dbe8ff;background:#f7faff;color:var(--blue)}
+.wa2:hover{border-color:var(--blue)}
+.more{background:var(--blue);color:#fff}
+.more:hover{background:#0a52b8}
+.lp{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px #0b1f4a10}
+.tag{background:#eaf2ff;color:var(--blue)}
+.pvn{color:var(--ink)}
+.lpt ul{color:#33415c}
+.price{color:var(--blue)}
+.back{color:var(--blue)}
+.shb{border:1.5px solid #cfe0ff;background:#fff;color:var(--blue)}
+.lpt .wa{background:var(--blue);color:#fff}
+.gm{background:#f3f7ff}
+.gt button{border-color:var(--line);background:#fff}
+.gt button.on{border-color:var(--blue);background:#eaf2ff}
+.lpi{background:linear-gradient(135deg,#eef2fb,#dbe9ff);color:#9aa8cf}
+.cta{background:var(--tint);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta h2{color:var(--ink)}
+.cta .btn{background:var(--blue)!important;color:#fff!important}
+.footwrap{background:#f7f9fd;border-top:1px solid var(--line)}
+.addr{color:#33415c;padding:30px 24px 10px}
+.addr b{color:var(--ink)}
+.addr a{color:var(--blue)}
+footer{background:#f7f9fd!important;color:#8b98b3;border-top:1px solid var(--line);padding:18px 0 26px}
+.menu{border-color:#cfe0ff;border-radius:12px}
+.menu svg path{stroke:var(--blue)}
+@media(max-width:700px){.top h1{font-size:23px}.top p{font-size:13.5px}}
+#q::placeholder{color:#8b98b3}
+.ofld input::placeholder,.ofld textarea::placeholder{color:#9aa8cf}
+</style>
+#
+
+<div class="ovl" id="ord"><div class="oc" role="dialog" aria-modal="true" aria-labelledby="ordt"><button class="oclose" id="ordx" type="button" aria-label="close">&#10005;</button><div id="ordbody"></div></div></div><script>
 (function(){
 var h=document.documentElement;
 var SB="https://cqcyzoglywmpkmpavgdh.supabase.co/rest/v1/site_orders";
