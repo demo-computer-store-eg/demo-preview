@@ -75,6 +75,10 @@ header .w{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bott
 .card .pr small{font-size:12px;font-weight:600;color:#7b8aa8}
 .card .buy{margin-top:8px;text-align:center;background:var(--tint);color:var(--blue);border:1px solid #dbe8ff;border-radius:10px;padding:9px;font-size:12.5px;font-weight:700}
 .card .buy:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card .sh{position:absolute;top:10px;inset-inline-end:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#5c6b88;display:grid;place-items:center;cursor:pointer;z-index:2;padding:0}
+.card .sh:hover{color:var(--blue);border-color:#c9dcff;background:#f3f7ff}
+#toast{position:fixed;inset-inline:0;bottom:26px;margin:0 auto;width:max-content;max-width:90vw;background:#0d1a30;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+#toast.on{opacity:1}
 .empty{grid-column:1/-1;text-align:center;border:1px dashed #cddcf5;border-radius:16px;padding:44px 20px;background:#fafcff}
 .empty b{display:block;font-size:17px;margin-bottom:8px}
 .empty p{color:var(--muted);font-size:14px;margin-bottom:16px}
@@ -174,6 +178,7 @@ html[lang="en"] .ar-only{display:none!important}
   <div class="more-wrap"><a href="https://demo-computer-store-eg.github.io/products.html"><span class="ar-only">شوف كل المنتجات</span><span class="en-only">See all products</span></a></div>
 </div></main>
 
+<div id="toast" role="status"></div>
 <footer id="store"><div class="w">
   <div class="cols">
     <div>
@@ -229,6 +234,14 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(m){return{"&":"&amp;
 function money(n){return n.toLocaleString("en-US")}
 function msg(n){return t("السلام عليكم، عايز أطلب: ","Hello, I would like to order: ")+n}
 function wa(n){return "https://wa.me/201100605106?text="+encodeURIComponent(msg(n))}
+function plink(id){try{return new URL("https://demo-computer-store-eg.github.io/products.html",location.href).href+"?p="+encodeURIComponent(id)}catch(e){return "products.html?p="+encodeURIComponent(id)}}
+function toast(x){var el=document.getElementById("toast");if(!el)return;el.textContent=x;el.classList.add("on");clearTimeout(el._tt);el._tt=setTimeout(function(){el.classList.remove("on")},2400)}
+function copyTxt(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);return new Promise(function(res,rej){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="-1000px";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);ok?res():rej(new Error("copy"))})}
+function shareP(p){var url=plink(p.id),text=t("شوف الجهاز ده من DEMO: ","Check out this device at DEMO: ")+p.name;
+var done=function(){toast(t("تم نسخ رابط الجهاز","Device link copied"))};
+var fail=function(){toast(url)};
+if(navigator.share){try{navigator.share({title:p.name,text:text,url:url}).then(function(){},function(err){if(err&&err.name==="AbortError")return;copyTxt(url).then(done,fail)});return}catch(e){}}
+copyTxt(url).then(done,fail)}
 function subsOf(p){return p.sub||""}
 function curated(){
   var out=[];
@@ -273,7 +286,7 @@ function cards(){
     var im=(p.img&&p.img.length&&IM[p.img[0]])?IM[p.img[0]]:"";
     var tg="";"";
     var pic=im?'<img loading="lazy" alt="'+esc(p.name)+'" src="'+im+'">':'<span style="font-size:34px;color:#c8d5ec">&#9881;</span>';
-    return '<article class="card">'+tg+'<a class="pic" href="'+wa(p.name)+'" target="_blank" rel="noopener">'+pic+'</a>'+
+    return '<article class="card">'+tg+'<button class="sh" type="button" data-share="'+esc(p.id)+'" aria-label="'+esc(t("مشاركة المنتج","Share product"))+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v6h14v-6"/></svg></button><a class="pic" href="'+wa(p.name)+'" target="_blank" rel="noopener">'+pic+'</a>'+
       '<div class="body"><h3>'+esc(p.name)+'</h3>'+
       '<div class="pr">'+money(p.price)+' <small>'+t("ج.م","EGP")+'</small></div>'+
       '<a class="buy" href="'+wa(p.name)+'" target="_blank" rel="noopener">'+esc(t("اطلب على واتساب","Order on WhatsApp"))+'</a></div></article>'
@@ -289,6 +302,12 @@ document.getElementById("cats").addEventListener("click",function(e){
   document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.getElementById("q").addEventListener("input",function(){state.q=this.value.trim();render()});
+document.getElementById("grid").addEventListener("click",function(e){
+  var b=e.target.closest(".sh");if(!b)return;e.preventDefault();e.stopPropagation();
+  var id=b.getAttribute("data-share"),p=null;
+  (C.products||[]).forEach(function(x){if(x.id===id)p=x});
+  if(p)shareP(p);
+});
 document.getElementById("lang").addEventListener("click",function(){
   var l=h.lang==="ar"?"en":"ar";h.lang=l;h.dir=l==="ar"?"rtl":"ltr";
   document.getElementById("langLabel").textContent=l==="ar"?"English":"العربية";
