@@ -23,14 +23,14 @@ button,input{font:inherit;color:inherit}
 .top .lang:hover{color:var(--blue)}
 /* header */
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
-header .w{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bottom:12px}
+header .w{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
-.brand .badge{width:54px;height:54px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px #e8f0ff}
-.brand .badge img{width:100%;height:100%;object-fit:cover}
-.search{flex:1;display:flex;align-items:center;background:#f2f5fa;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 18px;min-width:0}
+.brand .badge{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;background:#05070d;box-shadow:0 2px 10px #0b1f4a1f}
+.brand .badge img{width:100%;height:100%;object-fit:contain;display:block}
+.search{flex:0 1 620px;display:flex;align-items:center;background:#f2f5fa;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 18px;min-width:0}
 .search input{flex:1;background:none;border:0;outline:0;font-size:15px;padding:8px 0;min-width:0}
 .search button{width:38px;height:38px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
-.cta-wa{flex:none;margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;box-shadow:0 6px 16px #0b5fd42e}
+.cta-wa{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;box-shadow:0 6px 16px #0b5fd42e}
 .cta-wa:hover{background:#0a52b8}
 /* category nav */
 .cats{border-bottom:1px solid var(--line);background:#fff}
@@ -101,10 +101,12 @@ html[lang="en"] .ar-only{display:none!important}
 }
 @media(max-width:700px){
  .top .w{gap:12px;font-size:12px}.top .hide-s{display:none}
- header .w{flex-wrap:wrap;gap:12px;padding-top:10px;padding-bottom:10px}
- .brand .badge{width:46px;height:46px}
- .search{order:3;flex-basis:100%;padding-left:6px;padding-right:6px}
- .cta-wa{padding:10px 14px;font-size:13px}
+ header .w{flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
+ .brand{order:1}.brand .badge{width:48px;height:48px;border-radius:12px}
+ .cta-wa{order:2;margin-inline-start:auto;padding:9px 14px;font-size:12.5px}
+ .search{order:3;flex:0 0 100%;max-width:none;padding:4px 5px 4px 14px}
+ .search input{font-size:14px;padding:7px 0}
+ .search button{width:34px;height:34px}
  .cats button{padding:11px 10px;font-size:13.5px}
  .services .w{grid-template-columns:1fr}
  .sec-head h2{font-size:23px}
