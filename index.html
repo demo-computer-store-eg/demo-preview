@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DEMO — كمبيوترات ولابتوبات وإكسسوارات</title>
-<meta name="description" content="DEMO — بيع وشراء واستبدال وصيانة الكمبيوترات واللابتوبات والإكسسوارات.">
+<meta name="description" content="DEMO — بيع وشراء واستبدال وصيانة الكمبيوترات واللابتوبات والإكسسوارات."><meta name="robots" content="noindex">
+<style>
 :root{--blue:#0b5fd4;--blue2:#3d8bff;--ink:#0d1a30;--muted:#5c6b88;--line:#e3e9f4;--tint:#f3f7ff;--bg:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -116,8 +117,10 @@ html[lang="en"] .ar-only{display:none!important}
  .promo h2{font-size:22px}
  footer .cols{grid-template-columns:1fr}
 }
+</style>
+</head>
+<body>
 
-<style>
 <div class="top"><div class="w">
   <span class="hide-s">&#128205; <span class="ar-only">٧ ميدان سفنكس - كمبيوتر مول - الدور الأول F3</span><span class="en-only">7 Sphinx Square - Computer Mall - 1st Floor, F3</span></span>
   <span class="sp"></span>
@@ -192,10 +195,8 @@ html[lang="en"] .ar-only{display:none!important}
   </div>
   <div class="copy">&copy; DEMO</div>
 </div></footer>
-</style>
-</head>
-<body>
 
+<script>
 (function(){
 var h=document.documentElement;
 var NAV=[
@@ -296,7 +297,6 @@ document.getElementById("lang").addEventListener("click",function(){
 try{var v=localStorage.getItem("demo-lang");if(v==="en"||v==="ar"){h.lang=v;h.dir=v==="ar"?"rtl":"ltr";document.getElementById("langLabel").textContent=v==="ar"?"English":"العربية";document.getElementById("q").placeholder=v==="ar"?"ابحث عن منتج":"Search products"}}catch(e){}
 boot();
 })();
-
-<script><meta name="robots" content="noindex"></script>
+</script>
 </body>
 </html>
