@@ -61,14 +61,11 @@ html[lang="en"] .slide{direction:ltr}
 .slide .shot{background:#fff;border-radius:16px;padding:16px;display:grid;place-items:center;box-shadow:0 18px 40px #04173d40;position:relative;z-index:1}
 .slide .shot img{height:200px;width:auto;max-width:100%;object-fit:contain;pointer-events:none}
 .slide .shot .pill{position:absolute;top:12px;inset-inline-start:12px;background:#eaf2ff;color:var(--blue);font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff5c;background:#06204f8f;color:#fff;display:none;place-items:center;cursor:pointer;z-index:3;font-size:26px;line-height:1;padding:0 0 4px;box-shadow:0 6px 18px #04173d38;backdrop-filter:blur(6px)}
-.arw:hover{background:#fff;color:var(--blue);border-color:#fff}
-.arw.prev{right:14px}
-.arw.next{left:14px}
-html[lang="en"] .arw.prev{right:auto;left:14px}
-html[lang="en"] .arw.next{left:auto;right:14px}
-@media(min-width:981px){.arw{display:grid}}
-.dots{display:flex;justify-content:center;gap:8px;padding:16px 0 2px}
+.sctl{display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 0 2px}
+.arw{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid #cfe0ff;background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 8px #0b1f4a10}
+.arw:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.arw svg{display:block}
+.dots{display:flex;justify-content:center;gap:8px;padding:0}
 .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c7d7ef;cursor:pointer;padding:0;transition:.18s}
 .dots button.on{background:var(--blue);width:26px;border-radius:999px}
 /* footer */
@@ -146,10 +143,12 @@ html[lang="en"] .ar-only{display:none!important}
 <section class="slider-wrap"><div class="w">
   <div class="slider" id="slider">
     <div class="track" id="track"></div>
+  </div>
+  <div class="sctl">
     <button class="arw prev" id="prev" type="button" aria-label="previous">&#8249;</button>
+    <div class="dots" id="dots"></div>
     <button class="arw next" id="next" type="button" aria-label="next">&#8250;</button>
   </div>
-  <div class="dots" id="dots"></div>
 </div></section>
 
 <footer id="store"><div class="w">
