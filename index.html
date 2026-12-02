@@ -67,8 +67,8 @@ header .w{display:flex;align-items:center;gap:22px;padding-top:12px;padding-bott
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .card{border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative;transition:.16s}
 .card:hover{border-color:#c9dcff;box-shadow:0 10px 26px #0b1f4a14;transform:translateY(-2px)}
-.card .pic{height:168px;display:grid;place-items:center;padding:14px;background:#fff}
-.card .pic img{height:100%;width:100%;object-fit:contain;mix-blend-mode:multiply}
+.card .pic{height:168px;display:grid;place-items:center;padding:14px;background:#fff;overflow:hidden}
+.card .pic img{height:140px;width:100%;object-fit:contain;mix-blend-mode:multiply}
 .card .tag{position:absolute;top:10px;inset-inline-start:10px;background:#eaf2ff;color:var(--blue);font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .body{padding:10px 14px 14px;display:flex;flex-direction:column;flex:1;gap:6px;border-top:1px solid #f1f5fc}
 .card h3{font-size:14px;font-weight:600;line-height:1.5;color:#1a2740;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
@@ -111,6 +111,7 @@ html[lang="en"] .ar-only{display:none!important}
  .sec-head h2{font-size:23px}
  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
  .card .pic{height:140px}
+ .card .pic img{height:116px}
  .card h3{font-size:13px;min-height:38px}
  .card .pr{font-size:17px}
  .promo .band{padding:22px}
@@ -261,7 +262,7 @@ function cards(){
   }
   g.innerHTML=L.slice(0,20).map(function(p){
     var im=(p.img&&p.img.length&&IM[p.img[0]])?IM[p.img[0]]:"";
-    var tg=p.tag?'<span class="tag">'+esc(t(p.tag[0],p.tag[1]))+'</span>':"";
+    var tg="";"";
     var pic=im?'<img loading="lazy" alt="'+esc(p.name)+'" src="'+im+'">':'<span style="font-size:34px;color:#c8d5ec">&#9881;</span>';
     return '<article class="card">'+tg+'<a class="pic" href="'+wa(p.name)+'" target="_blank" rel="noopener">'+pic+'</a>'+
       '<div class="body"><h3>'+esc(p.name)+'</h3>'+
